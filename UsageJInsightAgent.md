@@ -1,5 +1,5 @@
 Instrumenting a JVM with JInsight Java Agent is refreshingly simple:
-1. Add the `javaagent` option to your java command line like so:  `-javaagent:/var/lib/jinsight/jinsight-agent-latest.jar`  
+1. Add the `javaagent` option to your java command line like so:  `-javaagent:/var/lib/jinsight/jinsight-latest.jar`  
 Refer to the `Installing the JInsight Java Agent` section below for more details.
 
 2. Configure the agent with API-TOKEN, global tags, frequency of reporting data etc  
@@ -9,9 +9,54 @@ Configure the `access_token` and `global_tags` options before you launch the pro
 
 Once the JVM is launched, the agent starts reporting a [wide array of metrics](Metrics), that give you unparalleled insight into various subsystems in your process.
 
-### Installing the JInsight Java Agent
+### A. Installing the JInsight Java Agent
 
-### Configuration Options
+Download the latest `jinsight-X-X-X.jar` from the [Releases Page](https://github.com/ApptuitAI/JInsight/releases)
+
+Create a config file:
+```sh
+mkdir /etc/jinsight/
+cat > /etc/jinsight/jinsight-config.properties  
+apptuit.access_token=YOUR_APPTUIT_ACCESS_TOKEN
+global_tags=env:dev, dev:rajiv, agent:jinsight
+```
+
+Edit the `access_token` and `global_tags` options (see below)
+
+###### Setting up generic Java processes
+
+Update your Java command line to include `javaagent` and `jinsight.config` parameters like so:
+
+```sh
+java -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties -cp helloworld.jar HelloWorld
+```
+
+###### Setting up Tomcat
+
+Update `CATALINA_OPTS` to include the java agent on Tomcat's startup
+
+```sh
+cat >> /usr/share/tomcat8/bin/setenv.sh  
+export CATALINA_OPTS="$CATALINA_OPTS -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+```
+
+Verify the path to the jar and properties in the above command. Also make sure the Tomcat process has read access to these files.
+
+###### Setting up Jetty
+
+Update `JAVA_OPTIONS` to include the java agent on Jetty's startup
+
+`vi jetty.sh`
+
+add the line:
+```sh
+JAVA_OPTIONS="$JAVA_OPTIONS -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+```
+
+Verify the path to the jar and properties in the above command. Also make sure the Jetty process has read access to these files.
+
+
+### B. Configuration Options
 The agent loads the configuration options from `${USER_HOME}/.jinsight/jinsight-config.properties` file. The agent can be forced to load the configuration from a different location by setting the system property `jinsight.config`. For example: `-Djinsight.config=/etc/jinsight/jinsight-config.properties`
 
 #### Common properties

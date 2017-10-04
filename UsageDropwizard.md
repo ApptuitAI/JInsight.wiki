@@ -9,7 +9,7 @@ If you are using Dropwizard Metrics to instrument your code, you can use JInsigh
 If you are using Maven/Gradle/Ivy, you can get the dependency definition from
 the [JInsight project on Bintray](https://bintray.com/apptuitai/maven/jinsight/_latestVersion)
 
-Alternatively you could download the latest jar from [JInsight project on Bintray](https://bintray.com/apptuitai/maven/jinsight/_latestVersion)
+Alternatively you could download the latest jar from the [Releases Page](https://github.com/ApptuitAI/JInsight/releases)
 
 Sample snippet for a Maven pom.xml:
 ```xml
@@ -23,7 +23,7 @@ Sample snippet for a Maven pom.xml:
   <dependency>
     <groupId>ai.apptuit</groupId>
     <artifactId>jinsight</artifactId>
-    <version>0.3.0</version>
+    <version>${jinsight.version}</version>
   </dependency>
   <dependency>
     <groupId>io.dropwizard.metrics</groupId>
