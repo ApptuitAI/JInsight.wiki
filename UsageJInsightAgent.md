@@ -21,7 +21,7 @@ apptuit.access_token=YOUR_APPTUIT_ACCESS_TOKEN
 global_tags=env:dev, dev:rajiv, agent:jinsight
 ```
 
-Edit the `access_token` and `global_tags` options (see below)
+Edit the `access_token` and `global_tags` options ([see below](#b-configuration-options))
 
 ###### Setting up generic Java processes
 
