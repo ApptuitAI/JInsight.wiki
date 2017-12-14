@@ -23,7 +23,7 @@ global_tags=env:dev, dev:rajiv, agent:jinsight
 
 Edit the `access_token` and `global_tags` options ([see below](#b-configuration-options))
 
-###### Setting up generic Java processes
+##### Setting up generic Java processes
 
 Update your Java command line to include `javaagent` and `jinsight.config` parameters like so:
 
@@ -31,7 +31,16 @@ Update your Java command line to include `javaagent` and `jinsight.config` param
 java -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties -cp helloworld.jar HelloWorld
 ```
 
-###### Setting up Tomcat
+##### Setting up Tomcat
+###### Tomcat installed from .rpm
+
+Update `JAVA_OPTS` to include the java agent on Tomcat's startup
+
+```sh
+vi /usr/share/tomcat/conf/tomcat.conf
+JAVA_OPTS="-javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+```
+###### Other Tomcat installations
 
 Update `CATALINA_OPTS` to include the java agent on Tomcat's startup
 
@@ -42,7 +51,7 @@ export CATALINA_OPTS="$CATALINA_OPTS -javaagent:/var/lib/jinsight/jinsight-lates
 
 Verify the path to the jar and properties in the above command. Also make sure the Tomcat process has read access to these files.
 
-###### Setting up Jetty
+##### Setting up Jetty
 
 Update `JAVA_OPTIONS` to include the java agent on Jetty's startup
 
