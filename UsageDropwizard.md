@@ -25,11 +25,6 @@ Sample snippet for a Maven pom.xml:
     <artifactId>jinsight</artifactId>
     <version>${jinsight.version}</version>
   </dependency>
-  <dependency>
-    <groupId>io.dropwizard.metrics</groupId>
-    <artifactId>metrics-core</artifactId>
-    <version>3.2.5</version>
-  </dependency>
 </dependencies>
 ```
 
