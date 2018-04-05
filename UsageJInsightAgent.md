@@ -1,9 +1,9 @@
 Instrumenting a JVM with JInsight Java Agent is refreshingly simple:
 1. Add the `javaagent` option to your java command line like so:  `-javaagent:/usr/share/java/jinsight.jar`  
-Refer to the `Installing the JInsight Java Agent` section below for more details.
+Refer to the [Installing the JInsight Java Agent](#a-installing-the-jinsight-java-agent) section below for more details.
 
 2. Configure the agent with API-TOKEN, global tags, frequency of reporting data etc  
-Configure the `access_token` and `global_tags` options before you launch the process. Refer to the `Configuration Options` section below for complete list of options.
+Configure the `access_token` and `global_tags` options before you launch the process. Refer to the [Configuration Options](#b-configuration-options) section below for complete list of options.
 
 3. (Re)start your JVM
 
