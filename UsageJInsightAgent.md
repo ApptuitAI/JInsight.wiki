@@ -1,5 +1,5 @@
 Instrumenting a JVM with JInsight Java Agent is refreshingly simple:
-1. Add the `javaagent` option to your java command line like so:  `-javaagent:/var/lib/jinsight/jinsight-latest.jar`  
+1. Add the `javaagent` option to your java command line like so:  `-javaagent:/usr/share/java/jinsight.jar`  
 Refer to the `Installing the JInsight Java Agent` section below for more details.
 
 2. Configure the agent with API-TOKEN, global tags, frequency of reporting data etc  
@@ -38,7 +38,7 @@ Update `JAVA_OPTS` to include the java agent on Tomcat's startup
 
 ```sh
 vi /usr/share/tomcat/conf/tomcat.conf
-JAVA_OPTS="-javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+JAVA_OPTS="-javaagent:/usr/share/java/jinsight.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
 ```
 ###### Other Tomcat installations
 
@@ -46,7 +46,7 @@ Update `CATALINA_OPTS` to include the java agent on Tomcat's startup
 
 ```sh
 cat >> /usr/share/tomcat8/bin/setenv.sh  
-export CATALINA_OPTS="$CATALINA_OPTS -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+export CATALINA_OPTS="$CATALINA_OPTS -javaagent:/usr/share/java/jinsight.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
 ```
 
 Verify the path to the jar and properties in the above command. Also make sure the Tomcat process has read access to these files.
@@ -59,14 +59,14 @@ Update `JAVA_OPTIONS` to include the java agent on Jetty's startup
 
 add the line:
 ```sh
-JAVA_OPTIONS="$JAVA_OPTIONS -javaagent:/var/lib/jinsight/jinsight-latest.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
+JAVA_OPTIONS="$JAVA_OPTIONS -javaagent:/usr/share/java/jinsight.jar -Djinsight.config=/etc/jinsight/jinsight-config.properties"
 ```
 
 Verify the path to the jar and properties in the above command. Also make sure the Jetty process has read access to these files.
 
 
 ### B. Configuration Options
-The agent loads the configuration options from `${USER_HOME}/.jinsight/jinsight-config.properties` file. The agent can be forced to load the configuration from a different location by setting the system property `jinsight.config`. For example: `-Djinsight.config=/etc/jinsight/jinsight-config.properties`
+The agent loads the configuration options from `/etc/jinsight/jinsight-config.properties` or `${USER_HOME}/.jinsight/jinsight-config.properties` file it exists. The agent can be forced to load the configuration from a different location by setting the system property `jinsight.config`. For example: `-Djinsight.config=/etc/jinsight/jinsight-config.properties`
 
 #### Common properties
 ###### global_tags
